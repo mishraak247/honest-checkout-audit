@@ -1,0 +1,29 @@
+{
+  "name": "honest-checkout-audit",
+  "version": "0.1.0",
+  "type": "module",
+  "license": "MIT",
+  "description": "Honest Checkout Audit \u2014 dark-pattern self-audit evidence pack for e-commerce: 13 CCPA patterns, evidence-gated certificate draft, offline, EN/HI/MR.",
+  "exports": "./src/core.mjs",
+  "bin": {
+    "honest-checkout-audit": "./src/cli.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "dark-patterns",
+    "deceptive-design",
+    "ecommerce",
+    "compliance",
+    "self-audit",
+    "ccpa",
+    "consumer-protection",
+    "local-first",
+    "hindi",
+    "marathi"
+  ]
+}

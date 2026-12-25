@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "entity": "Example Store Pvt Ltd",
+    "scope": "example.in web v2.4 + Android app 3.1",
+    "auditor": "A. Auditor (independent)",
+    "date": "2026-12-25"
+  },
+  "answers": {
+    "false-urgency": {
+      "status": "pass",
+      "evidence": "dated screenshot + flow recording, audit folder 2026-12-25/false-urgency.png"
+    },
+    "basket-sneaking": {
+      "status": "pass",
+      "evidence": "dated screenshot + flow recording, audit folder 2026-12-25/basket-sneaking.png"
+    },
+    "confirm-shaming": {
+      "status": "pass",
+      "evidence": "dated screenshot + flow recording, audit folder 2026-12-25/confirm-shaming.png"
+    },
+    "forced-action": {
+      "status": "pass",
+      "evidence": "dated screenshot + flow recording, audit folder 2026-12-25/forced-action.png"
+    },
+    "subscription-trap": {
+      "status": "pass",
+      "evidence": "dated screenshot + flow recording, audit folder 2026-12-25/subscription-trap.png"
+    },
+    "interface-interference": {
+      "status": "pass",
+      "evidence": "dated screenshot + flow recording, audit folder 2026-12-25/interface-interference.png"
+    },
+    "bait-and-switch": {
+      "status": "pass",
+      "evidence": "dated screenshot + flow recording, audit folder 2026-12-25/bait-and-switch.png"
+    },
+    "drip-pricing": {
+      "status": "pass",
+      "evidence": "dated screenshot + flow recording, audit folder 2026-12-25/drip-pricing.png"
+    },
+    "disguised-advertisement": {
+      "status": "pass",
+      "evidence": "dated screenshot + flow recording, audit folder 2026-12-25/disguised-advertisement.png"
+    },
+    "nagging": {
+      "status": "pass",
+      "evidence": "dated screenshot + flow recording, audit folder 2026-12-25/nagging.png"
+    },
+    "trick-question": {
+      "status": "pass",
+      "evidence": "dated screenshot + flow recording, audit folder 2026-12-25/trick-question.png"
+    },
+    "saas-billing": {
+      "status": "pass",
+      "evidence": "dated screenshot + flow recording, audit folder 2026-12-25/saas-billing.png"
+    },
+    "rogue-malware": {
+      "status": "pass",
+      "evidence": "dated screenshot + flow recording, audit folder 2026-12-25/rogue-malware.png"
+    }
+  }
+}

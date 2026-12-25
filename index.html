@@ -1,0 +1,34 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Honest Checkout Audit — dark-pattern self-audit evidence pack</title>
+<style>body{font-family:system-ui,sans-serif;max-width:900px;margin:auto;padding:20px;line-height:1.5;background:#0a0f1e;color:#f7f7f2}
+.card{background:#131a30;border:1px solid #2a3555;border-radius:12px;padding:16px;margin:12px 0}input,select,textarea{background:#0a0f1e;color:#f7f7f2;border:1px solid #2a3555;border-radius:8px;padding:8px;width:100%;box-sizing:border-box}
+button{background:#0f766e;color:#fff;border:0;border-radius:8px;padding:10px 16px;cursor:pointer;margin:4px}pre{white-space:pre-wrap;background:#131a30;padding:16px;border-radius:12px}
+:focus-visible{outline:3px solid #e8750a} .sev{color:#e8750a;font-weight:600}</style></head><body>
+<h1 id="t"></h1><p id="sub"></p>
+<div><button data-lang="en">English</button><button data-lang="hi">हिन्दी</button><button data-lang="mr">मराठी</button></div>
+<div class="card"><label id="l-entity"></label><input id="entity" value="Example Store Pvt Ltd">
+<label id="l-scope"></label><input id="scope" value="example.in web v2.4">
+<label id="l-auditor"></label><input id="auditor" value="A. Auditor (independent)">
+<label id="l-date"></label><input id="date" type="date" value="2026-12-25"></div>
+<div id="list"></div><p id="summary" aria-live="polite"></p>
+<button id="btn-report"></button><button id="btn-cert"></button><pre id="out"></pre>
+<script type="module">
+import {PATTERNS,auditReport,certificateDraft,reportMarkdown} from "./src/core.mjs";
+import {STRINGS} from "./src/i18n.mjs";
+let lang="en"; const $=id=>document.getElementById(id);
+function render(){const s=STRINGS[lang];$("t").textContent=s.title;$("sub").textContent=s.sub;
+ for(const k of ["entity","scope","auditor","date"]) $("l-"+k).textContent=s[k];
+ $("btn-report").textContent=s.report;$("btn-cert").textContent=s.cert;
+ $("list").innerHTML=PATTERNS.map(p=>`<div class="card"><strong>${lang==="en"?p.name:p[lang]}</strong> <span class="sev">${p.severity}</span><p>${p.test}</p><p><em>${p.evidence}</em></p>
+ <select id="st-${p.id}">${["unchecked","pass","fail","na"].map(x=>`<option value="${x}">${s[x]}</option>`).join("")}</select>
+ <input id="ev-${p.id}" placeholder="${s.evidence}"></div>`).join(""); update();}
+function collect(){const answers={};for(const p of PATTERNS)answers[p.id]={status:$("st-"+p.id).value,evidence:$("ev-"+p.id).value};
+ return {meta:{entity:$("entity").value,scope:$("scope").value,auditor:$("auditor").value,date:$("date").value},answers};}
+function update(){const r=auditReport(collect()),s=STRINGS[lang];
+ $("summary").textContent=`${r.checked}/${r.total} ${s.checked} · ${r.blockers.length} ${s.blockers}`;}
+document.addEventListener("input",update);
+document.querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>{lang=b.dataset.lang;render();});
+$("btn-report").onclick=()=>$("out").textContent=reportMarkdown(collect());
+$("btn-cert").onclick=()=>$("out").textContent=certificateDraft(collect()).text;
+render();
+</script></body></html>
